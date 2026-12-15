@@ -1,0 +1,601 @@
+/* ==============================
+   HALAMAN ABSENSI
+============================== */
+
+body {
+    background: #ffffff;
+}
+
+/* Header */
+
+.absensi-header {
+    width: calc(100% - 32px);
+    max-width: 1100px;
+    min-height: 150px;
+    margin: 16px auto 0;
+    padding: 14px 24px;
+    background: #F0CBEB;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.absensi-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.absensi-brand img {
+    width: 145px;
+    height: 125px;
+    object-fit: contain;
+}
+
+.absensi-brand-text h1 {
+    margin: 0 0 4px;
+    font-size: 32px;
+    color: #29213a;
+}
+
+.absensi-brand-text p {
+    margin: 0;
+    font-size: 17px;
+    color: #29213a;
+}
+
+/* Konten utama */
+
+.absensi-container {
+    width: calc(100% - 40px);
+    max-width: 1010px;
+    margin: 20px auto 110px;
+}
+
+.absensi-identitas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    color: #392b50;
+    font-size: 14px;
+}
+
+.identitas-ikon {
+    font-size: 17px;
+}
+
+.absensi-heading {
+    margin-bottom: 24px;
+}
+
+.absensi-heading h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+    color: #29213a;
+}
+
+.absensi-heading p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.absensi-alert {
+    padding: 13px 16px;
+    margin-bottom: 20px;
+    color: #842029;
+    background: #f8d7da;
+    border: 1px solid #f1aeb5;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Ringkasan */
+
+.absensi-ringkasan {
+    margin-bottom: 28px;
+}
+
+.absensi-ringkasan h3,
+.absensi-riwayat h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: #29213a;
+}
+
+.ringkasan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.ringkasan-card {
+    min-height: 125px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #29213a;
+    text-decoration: none;
+    background: #F2DFFF;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.ringkasan-card:hover {
+    transform: translateY(-2px);
+}
+
+.ringkasan-card.terpilih {
+    background: #E8C8F5;
+    border-color: #7541a5;
+}
+
+.ringkasan-judul {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.ringkasan-angka {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 0 8px;
+}
+
+.ringkasan-ikon {
+    font-size: 25px;
+}
+
+.ringkasan-angka strong {
+    font-size: 30px;
+    line-height: 1;
+}
+
+.ringkasan-angka > span:last-child {
+    font-size: 12px;
+    padding-top: 8px;
+}
+
+.ringkasan-petunjuk {
+    color: #62566b;
+    font-size: 11px;
+}
+
+.absensi-catatan {
+    margin: 10px 0 0;
+    color: #777;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Riwayat */
+
+.absensi-riwayat {
+    margin-bottom: 25px;
+}
+
+.absensi-petunjuk,
+.absensi-kosong {
+    padding: 28px 20px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px solid #F0CBEB;
+    border-radius: 16px;
+}
+
+.petunjuk-ikon,
+.kosong-ikon {
+    margin-bottom: 10px;
+    font-size: 38px;
+}
+
+.absensi-petunjuk strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #29213a;
+    font-size: 15px;
+}
+
+.absensi-petunjuk p,
+.absensi-kosong p {
+    max-width: 480px;
+    margin: 0 auto;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.riwayat-daftar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.riwayat-card {
+    width: 100%;
+    min-height: 76px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    color: #29213a;
+    background: #ffffff;
+    border: 1px solid #F0CBEB;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.riwayat-card:hover {
+    background: #fff8fd;
+}
+
+.riwayat-ikon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F2DFFF;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.riwayat-informasi {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.riwayat-informasi strong {
+    font-size: 14px;
+}
+
+.riwayat-informasi > span {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.status-merah {
+    color: #dc3545;
+}
+
+.status-biru {
+    color: #2876c7;
+}
+
+.status-oranye {
+    color: #e58a18;
+}
+
+.riwayat-panah {
+    color: #777;
+    font-size: 26px;
+}
+
+/* Modal rincian */
+
+body.modal-terbuka {
+    overflow: hidden;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    padding: 20px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.modal-overlay.aktif {
+    display: flex;
+}
+
+.modal-konten {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    max-height: 78vh;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    background: #FFF8FD;
+    border-radius: 22px;
+    overflow: hidden;
+}
+
+.modal-handle {
+    width: 42px;
+    height: 4px;
+    margin: 0 auto 16px;
+    background: #c9bfc9;
+    border-radius: 10px;
+}
+
+.modal-tutup {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    color: #555;
+    background: transparent;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.modal-konten h3 {
+    margin: 0;
+    text-align: center;
+    font-size: 18px;
+    color: #29213a;
+}
+
+.modal-tanggal {
+    margin: 6px 0 15px;
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+.modal-daftar {
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 2px 3px 12px;
+}
+
+.modal-item {
+    padding: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: #ffffff;
+    border: 1px solid #F0CBEB;
+    border-radius: 14px;
+}
+
+.modal-item-ikon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7541a5;
+    background: #F2DFFF;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.modal-item-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.modal-item-info strong {
+    font-size: 14px;
+    color: #29213a;
+}
+
+.modal-item-info span {
+    overflow-wrap: anywhere;
+}
+
+.modal-kosong {
+    padding: 24px 10px;
+    text-align: center;
+    color: #666;
+    font-size: 13px;
+}
+
+.modal-tombol-tutup {
+    width: 100%;
+    flex-shrink: 0;
+    margin-top: 8px;
+    padding: 12px;
+    color: #29213a;
+    background: #F0CBEB;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Navigasi bawah */
+
+.absensi-navigasi {
+    position: fixed;
+    z-index: 100;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    min-height: 66px;
+    padding: 8px 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    background: #ffffff;
+    border-top: 1px solid #f0d9ed;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.absensi-navigasi a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #777;
+    text-decoration: none;
+}
+
+.absensi-navigasi a > span {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.absensi-navigasi small {
+    font-size: 12px;
+}
+
+.absensi-navigasi .navigasi-logout {
+    color: #f04455;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 768px) {
+    .absensi-header {
+        width: calc(100% - 24px);
+        min-height: 105px;
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 16px;
+    }
+
+    .absensi-brand {
+        gap: 9px;
+    }
+
+    .absensi-brand img {
+        width: 90px;
+        height: 85px;
+    }
+
+    .absensi-brand-text h1 {
+        font-size: 23px;
+    }
+
+    .absensi-brand-text p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .absensi-container {
+        width: calc(100% - 28px);
+        margin-top: 17px;
+        margin-bottom: 100px;
+    }
+
+    .absensi-identitas {
+        margin-bottom: 17px;
+        font-size: 12px;
+    }
+
+    .absensi-heading h2 {
+        font-size: 19px;
+    }
+
+    .absensi-heading p {
+        font-size: 12px;
+    }
+
+    .absensi-ringkasan h3,
+    .absensi-riwayat h3 {
+        font-size: 16px;
+    }
+
+    .ringkasan-grid {
+        gap: 10px;
+    }
+
+    .ringkasan-card {
+        min-height: 112px;
+        padding: 11px;
+    }
+
+    .ringkasan-judul {
+        font-size: 11px;
+    }
+
+    .ringkasan-angka {
+        gap: 6px;
+    }
+
+    .ringkasan-ikon {
+        font-size: 20px;
+    }
+
+    .ringkasan-angka strong {
+        font-size: 25px;
+    }
+
+    .ringkasan-angka > span:last-child {
+        font-size: 10px;
+    }
+
+    .ringkasan-petunjuk {
+        font-size: 9px;
+    }
+
+    .riwayat-card {
+        padding: 11px;
+    }
+
+    .riwayat-informasi strong {
+        font-size: 12px;
+    }
+
+    .riwayat-informasi > span {
+        font-size: 10px;
+    }
+
+    .modal-overlay {
+        padding: 12px;
+        align-items: flex-end;
+    }
+
+    .modal-konten {
+        max-height: 78vh;
+        padding: 18px 15px;
+        border-radius: 22px 22px 12px 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .absensi-brand img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .absensi-brand-text h1 {
+        font-size: 20px;
+    }
+
+    .absensi-brand-text p {
+        font-size: 10px;
+    }
+
+    .ringkasan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ringkasan-card {
+        min-height: 105px;
+    }
+}

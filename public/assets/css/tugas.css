@@ -1,0 +1,262 @@
+/* ==========================================
+   HALAMAN TUGAS
+========================================== */
+
+.tugas-container {
+    padding-bottom: 30px;
+}
+
+/* Identitas siswa */
+
+.tugas-identitas {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.tugas-avatar {
+    font-size: 25px;
+    color: #E04459;
+}
+
+/* Judul halaman */
+
+.tugas-heading {
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #F2DFFF;
+}
+
+.tugas-heading h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+}
+
+.tugas-heading p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Panel utama */
+
+.tugas-panel {
+    padding: 12px;
+    border: 2px solid #F0CBEB;
+    border-radius: 18px;
+    background: rgba(240, 203, 235, 0.25);
+}
+
+/* Tombol kategori */
+
+.tugas-kategori {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.kategori-button {
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 10px;
+    border: 1px solid #D8C7D5;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #30263A;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.kategori-button span {
+    font-size: 25px;
+}
+
+.kategori-button strong {
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.kategori-aktif.aktif {
+    background: #B6FFAE;
+    border: 2px solid #8BD580;
+}
+
+.kategori-riwayat.aktif {
+    background: #FFE58A;
+    border: 2px solid #E5C45B;
+}
+
+/* Daftar tugas */
+
+.daftar-tugas[hidden] {
+    display: none !important;
+}
+
+.tugas-card {
+    margin-bottom: 10px;
+    padding: 16px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.tugas-card:last-child {
+    margin-bottom: 0;
+}
+
+.tugas-card h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.tugas-info {
+    display: grid;
+    grid-template-columns: 125px 10px minmax(0, 1fr);
+    gap: 3px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tugas-label {
+    font-weight: 500;
+}
+
+.tugas-titik {
+    text-align: center;
+}
+
+.tugas-value {
+    overflow-wrap: anywhere;
+}
+
+.tugas-deadline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.deadline-aktif {
+    color: #26833B;
+    font-weight: 700;
+}
+
+.deadline-riwayat {
+    color: #C62828;
+    font-weight: 700;
+}
+
+.tugas-status {
+    margin-top: 7px;
+    color: #C62828;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Kondisi daftar kosong */
+
+.tugas-kosong {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 14px;
+    text-align: center;
+}
+
+.tugas-kosong-icon {
+    margin-bottom: 12px;
+    color: #817787;
+    font-size: 48px;
+}
+
+.tugas-kosong p {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.tugas-kosong small {
+    color: #716777;
+    font-size: 12px;
+}
+
+/* Responsif tablet dan HP */
+
+@media (max-width: 768px) {
+    .tugas-container {
+        margin-top: 18px;
+        padding-bottom: 24px;
+    }
+
+    .tugas-heading {
+        padding: 14px 16px;
+    }
+
+    .tugas-heading h2 {
+        font-size: 17px;
+    }
+
+    .tugas-heading p {
+        font-size: 12px;
+    }
+
+    .tugas-panel {
+        padding: 8px;
+    }
+
+    .kategori-button {
+        min-height: 78px;
+    }
+
+    .kategori-button strong {
+        font-size: 11px;
+    }
+
+    .tugas-card {
+        padding: 13px;
+    }
+
+    .tugas-card h3 {
+        font-size: 14px;
+    }
+
+    .tugas-info,
+    .tugas-deadline {
+        font-size: 11px;
+    }
+
+    .tugas-info {
+        grid-template-columns: 105px 8px minmax(0, 1fr);
+    }
+
+    .tugas-identitas {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .tugas-info {
+        grid-template-columns: 95px 8px minmax(0, 1fr);
+        font-size: 10.5px;
+    }
+
+    .kategori-button strong {
+        font-size: 10px;
+    }
+}

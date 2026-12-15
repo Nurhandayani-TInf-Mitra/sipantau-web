@@ -1,0 +1,302 @@
+/* ==============================
+   PENGATURAN DASAR
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #FBEAF8;
+    color: #171717;
+    min-height: 100vh;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* ==============================
+   IDENTITAS APLIKASI
+================================ */
+
+.brand-section {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: 220px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+}
+
+.brand-section h1 {
+    font-size: 44px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.brand-description {
+    font-size: 22px;
+    line-height: 1.5;
+    color: #38208C;
+}
+
+/* ==============================
+   KARTU LOGIN
+================================ */
+
+.login-card {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #777777;
+    border-radius: 21px;
+    padding: 12px 15px 15px;
+}
+
+.login-title {
+    text-align: center;
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 42px;
+}
+
+/* ==============================
+   FORM INPUT
+================================ */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 21px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.input-wrapper {
+    width: 100%;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    background-color: #F6DFF2;
+    border-radius: 13px;
+    padding: 0 15px;
+    gap: 13px;
+}
+
+.input-icon {
+    color: #555555;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 20px;
+    color: #333333;
+}
+
+.input-wrapper input::placeholder {
+    color: #555555;
+    opacity: 1;
+}
+
+.toggle-password {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #555555;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+    padding: 4px;
+}
+
+/* ==============================
+   INGAT SAYA DAN LUPA PASSWORD
+================================ */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 15px 34px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.remember-option input {
+    width: 19px;
+    height: 19px;
+    accent-color: #A43A9B;
+    cursor: pointer;
+}
+
+.login-options a {
+    color: #9637B2;
+    text-decoration: none;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   TOMBOL LOGIN
+================================ */
+
+.login-button-container {
+    display: flex;
+    justify-content: center;
+}
+
+.login-button {
+    min-width: 126px;
+    height: 48px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 13px;
+    background-color: #F6DFF2;
+    color: #000000;
+    font-family: inherit;
+    font-size: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.login-button:hover {
+    background-color: #EDC9E7;
+}
+
+/* ==============================
+   RESPONSIVE TABLET DAN MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 10px 20px;
+        align-items: center;
+    }
+
+    .brand-logo {
+        height: 210px;
+        max-width: 340px;
+    }
+
+    .brand-section h1 {
+        font-size: 42px;
+    }
+
+    .brand-description {
+        font-size: 21px;
+    }
+
+    .login-card {
+        padding: 12px 15px 15px;
+    }
+
+    .login-title {
+        margin-bottom: 42px;
+    }
+
+    .form-group label {
+        font-size: 20px;
+    }
+
+    .input-wrapper input {
+        font-size: 19px;
+    }
+
+    .login-options {
+        margin-left: 15px;
+        margin-right: 10px;
+    }
+
+    .remember-option,
+    .login-options a {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .auth-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .brand-logo {
+        height: 180px;
+    }
+
+    .brand-section h1 {
+        font-size: 36px;
+    }
+
+    .brand-description {
+        font-size: 18px;
+    }
+
+    .login-options {
+        margin-left: 3px;
+        margin-right: 3px;
+    }
+
+    .remember-option,
+    .login-options a {
+        font-size: 14px;
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESKTOP
+================================ */
+
+@media (min-width: 768px) {
+
+    .login-wrapper {
+        max-width: 460px;
+    }
+
+    .brand-logo {
+        max-width: 360px;
+    }
+}

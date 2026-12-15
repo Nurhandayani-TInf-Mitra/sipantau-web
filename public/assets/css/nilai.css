@@ -1,0 +1,296 @@
+/* ==========================================
+   HALAMAN NILAI
+========================================== */
+
+.nilai-container {
+    padding-bottom: 30px;
+}
+
+/* Identitas siswa */
+
+.nilai-identitas {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.nilai-avatar {
+    font-size: 25px;
+    color: #E04459;
+}
+
+/* Judul halaman */
+
+.nilai-heading {
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #F2DFFF;
+}
+
+.nilai-heading h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+}
+
+.nilai-heading p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Tombol kembali */
+
+.nilai-kembali {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 15px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    background: #FFB300;
+    color: #30263A;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nilai-kembali:hover {
+    background: #FFB300;
+}
+
+/* Panel utama */
+
+.nilai-panel {
+    padding: 12px;
+    border: 2px solid #F0CBEB;
+    border-radius: 18px;
+    background: rgba(240, 203, 235, 0.25);
+}
+
+/* Daftar mata pelajaran */
+
+.daftar-mapel {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.mapel-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid rgba(240, 203, 235, 0.9);
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #30263A;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.mapel-card:hover {
+    background: #FFF8FD;
+    border-color: #DDAED5;
+}
+
+.mapel-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F2DFFF;
+    font-size: 21px;
+}
+
+.mapel-informasi {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.mapel-informasi strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.mapel-informasi small {
+    color: #716777;
+    font-size: 12px;
+}
+
+.mapel-panah {
+    flex-shrink: 0;
+    color: #716777;
+    font-size: 27px;
+    line-height: 1;
+}
+
+/* Daftar nilai */
+
+.daftar-nilai {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nilai-card {
+    padding: 16px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.nilai-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.nilai-info {
+    display: grid;
+    grid-template-columns: 125px 10px minmax(0, 1fr);
+    gap: 3px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.nilai-info:last-child {
+    margin-bottom: 0;
+}
+
+.nilai-label {
+    font-weight: 500;
+}
+
+.nilai-titik {
+    text-align: center;
+}
+
+.nilai-value {
+    overflow-wrap: anywhere;
+}
+
+.nilai-hasil .nilai-label,
+.nilai-hasil .nilai-value {
+    font-weight: 800;
+}
+
+/* Kondisi daftar kosong */
+
+.nilai-kosong {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 14px;
+    text-align: center;
+}
+
+.nilai-kosong-icon {
+    margin-bottom: 12px;
+    color: #817787;
+    font-size: 48px;
+}
+
+.nilai-kosong p {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nilai-kosong small {
+    color: #716777;
+    font-size: 12px;
+}
+
+/* Responsif tablet dan HP */
+
+@media (max-width: 768px) {
+    .nilai-container {
+        margin-top: 18px;
+        padding-bottom: 24px;
+    }
+
+    .nilai-heading {
+        padding: 14px 16px;
+    }
+
+    .nilai-heading h2 {
+        font-size: 17px;
+    }
+
+    .nilai-heading p {
+        font-size: 12px;
+    }
+
+    .nilai-panel {
+        padding: 8px;
+    }
+
+    .mapel-card {
+        padding: 12px;
+    }
+
+    .mapel-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .mapel-informasi strong {
+        font-size: 13px;
+    }
+
+    .mapel-informasi small {
+        font-size: 10px;
+    }
+
+    .nilai-card {
+        padding: 13px;
+    }
+
+    .nilai-card h3 {
+        font-size: 14px;
+    }
+
+    .nilai-info {
+        grid-template-columns: 105px 8px minmax(0, 1fr);
+        font-size: 11px;
+    }
+
+    .nilai-identitas {
+        font-size: 11px;
+    }
+
+    .nilai-kembali {
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .nilai-info {
+        grid-template-columns: 95px 8px minmax(0, 1fr);
+        font-size: 10.5px;
+    }
+
+    .mapel-card {
+        gap: 9px;
+        padding: 10px;
+    }
+}

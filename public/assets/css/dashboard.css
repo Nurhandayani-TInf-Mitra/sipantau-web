@@ -1,0 +1,1848 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-bottom: 90px;
+    font-family: Arial, sans-serif;
+    background: #FFFFFF;
+    color: #30263A;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+.header {
+    width: calc(100% - 44px);
+    max-width: 1100px;
+    margin: 16px auto 0;
+    background: #F0CBEB;
+    padding: 8px 22px;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    transform: scale(0.75);
+    margin: -25px;
+}
+
+.brand h1 {
+    margin: 0 0 5px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.brand p {
+    margin: 0;
+    font-size: 20px;
+}
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 22px auto;
+    padding: 0 22px 30px;
+}
+
+.parent-section,
+.student-section,
+.menu-section {
+    background: rgba(240, 203, 235, 0.25);
+    border: 2px solid #F0CBEB;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-heading h3,
+.student-section h3,
+.menu-section h3 {
+    margin-top: 0;
+}
+
+.profile-icon,
+.student-avatar {
+    font-size: 28px;
+}
+
+.parent-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.parent-avatar {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #F0CBEB;
+    font-size: 27px;
+}
+
+.parent-text {
+    min-width: 0;
+}
+
+.parent-name {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.parent-id {
+    color: #716777;
+    font-size: 14px;
+}
+
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+}
+
+.student-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #EEEEEE;
+}
+
+.student-select-card {
+    position: relative;
+    color: #30263A;
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+}
+
+.student-select-card:hover {
+    transform: translateY(-3px);
+    border-color: #D98BCB;
+}
+
+.student-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.student-arrow {
+    font-size: 28px;
+    color: #C45AAB;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.selected-student-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.selected-student-heading h3 {
+    margin: 0 0 6px;
+}
+
+.selected-student-heading p {
+    margin: 0;
+}
+
+.selected-student-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px solid #EEEEEE;
+}
+
+.selected-student-card h4 {
+    margin: 0 0 8px;
+}
+
+.selected-student-card p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.change-student-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #B6FFAE;
+    color: #30263A;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.change-student-button:hover {
+    background: #91E887;
+}
+
+.student-card h4 {
+    margin: 0 0 8px;
+}
+
+.student-card p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.menu-card {
+    min-height: 130px;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #30263A;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    transition: transform 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-3px);
+}
+
+.menu-card span {
+    font-size: 34px;
+}
+
+.menu-tugas {
+    background: #FAC803;
+}
+
+.menu-nilai {
+    background: #B6FFAE;
+}
+
+.menu-absensi {
+    background: #FF2D55;
+}
+
+.menu-perilaku {
+    background: #09B1FF;
+}
+
+.alert-error {
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #FFE5E5;
+    color: #A40000;
+}
+
+.profile-detail p {
+    margin: 8px 0;
+}
+
+.password-button {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: #F0CBEB;
+    color: #30263A;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.password-button:hover {
+    background: #E8B6DF;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: #EAD8E8;
+    border-top: 1px solid #EAD8E8;
+    padding: 10px 12px;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.nav-item {
+    min-width: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: #777777;
+    font-size: 15px;
+}
+
+.nav-item span {
+    font-size: 25px;
+}
+
+.nav-item.active {
+    color: #ad0285;
+    font-weight: bold;
+}
+
+.nav-logout {
+    color: #E04459;
+}
+
+.alert-success {
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+    background: #E5F7E9;
+    color: #206B35;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .header {
+        width: calc(100% - 32px);
+        padding: 0 16px;
+    }
+
+    .brand img {
+        width: 160px;
+        height: 160px;
+        transform: scale(0.75);
+        margin: -20px;
+    }
+
+    .brand h1 {
+        font-size: 28px;
+    }
+
+    .brand p {
+        font-size: 16px;
+    }
+
+    .dashboard-container {
+        width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .student-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .student-card {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .selected-student-heading {
+        align-items: flex-start;
+    }
+
+    .selected-student-card {
+        padding: 14px;
+    }
+
+    .profile-action {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .alert-success {
+        padding: 14px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        background: #E5F7E9;
+        color: #206B35;
+    }
+}
+
+@media (max-width: 768px) {
+    * {
+        min-width: 0;
+    }
+
+    .header {
+        width: calc(100% - 28px);
+        margin: 10px auto 0;
+        padding: 8px 12px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand img {
+        width: 90px;
+        height: 90px;
+        transform: none;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+
+    .brand p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .dashboard-container {
+        width: 100%;
+        margin-top: 18px;
+        padding: 0 14px 24px;
+    }
+
+    .parent-info {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .student-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .student-card {
+        min-width: 0;
+        padding: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    .selected-student-heading {
+        align-items: flex-start;
+    }
+
+    .selected-student-card {
+        padding: 14px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .menu-card {
+        min-width: 0;
+        min-height: 110px;
+    }
+
+    .student-section,
+    .menu-section {
+        padding: 16px;
+    }
+
+    .profile-action {
+        width: 100%;
+        padding: 0 14px;
+        margin-top: 14px;
+    }
+
+    .profile-section {
+        padding: 18px;
+    }
+
+    .profile-info-row {
+        grid-template-columns: 105px minmax(0, 1fr);
+        gap: 5px;
+        font-size: 13px;
+    }
+
+    .profile-child-card {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* HP dengan layar kecil */
+@media (max-width: 380px) {
+    .brand img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .brand h1 {
+        font-size: 21px;
+    }
+
+    .brand p {
+        font-size: 10px;
+    }
+
+    .menu-card {
+        min-height: 100px;
+    }
+
+    .profile-info-row {
+        grid-template-columns: 95px minmax(0, 1fr);
+        font-size: 12px;
+    }
+
+    .nav-item {
+        min-width: 0;
+    }
+}
+
+/* ==========================================
+   HALAMAN PROFIL
+========================================== */
+
+.profile-action {
+    max-width: 1100px;
+    margin: 16px auto 0;
+    padding: 0 22px;
+    display: flex;
+    justify-content: flex-end;
+
+}
+
+.password-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #FFC107;
+    color: #000000;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.password-button:hover {
+    background: #FFB300;
+}
+
+.password-icon {
+    font-size: 17px;
+}
+
+.profile-section {
+    background: rgba(240, 203, 235, 0.25);
+    border: 2px solid #F0CBEB;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.profile-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: #EEEEEE;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-avatar span {
+    font-size: 44px;
+}
+
+.profile-header h2 {
+    margin: 10px 0 0;
+    font-size: 20px;
+}
+
+.profile-data-section {
+    margin-bottom: 26px;
+}
+
+.profile-data-section:last-child {
+    margin-bottom: 0;
+}
+
+.profile-data-section h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.profile-divider {
+    height: 1px;
+    background: #D8C7D5;
+    margin: 10px 0 14px;
+}
+
+.profile-info-row {
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 5px;
+    padding: 4px 0;
+    line-height: 1.5;
+}
+
+.profile-label {
+    font-weight: 500;
+}
+
+.profile-value {
+    overflow-wrap: anywhere;
+}
+
+.profile-child-card {
+    background: #F8F8F8;
+    border: 1px solid #DDDDDD;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+}
+
+.profile-child-card:last-child {
+    margin-bottom: 0;
+}
+
+.profile-child-card h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.profile-child-card p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 10px 14px;
+    }
+
+    .brand {
+        gap: 12px;
+    }
+
+    .brand img {
+        width: 90px;
+        height: 90px;
+    }
+
+    .brand h1 {
+        font-size: 24px;
+    }
+
+    .brand p {
+        font-size: 11px;
+    }
+
+    .profile-action {
+        margin-top: 14px;
+        padding: 0 14px;
+    }
+
+    .profile-section {
+        padding: 18px;
+    }
+
+    .alert-success {
+        padding: 14px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        background: #E5F7E9;
+        color: #206B35;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand img {
+        width: 130px;
+        height: 130px;
+    }
+
+    .brand h1 {
+        font-size: 21px;
+    }
+
+    .brand p {
+        font-size: 12px;
+    }
+
+    .profile-info-row {
+        grid-template-columns: 105px minmax(0, 1fr);
+        font-size: 13px;
+    }
+
+    .alert-success {
+        padding: 14px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        background: #E5F7E9;
+        color: #206B35;
+    }
+}
+
+/* ==========================================
+   HALAMAN GANTI PASSWORD
+========================================== */
+
+.change-password-section {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 26px;
+    background: rgba(240, 203, 235, 0.25);
+    border: 2px solid #F0CBEB;
+    border-radius: 18px;
+}
+
+.change-password-heading {
+    margin-bottom: 24px;
+}
+
+.change-password-heading h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.change-password-heading p {
+    margin: 0;
+    color: #716777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.change-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.password-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.password-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.password-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #D8C7D5;
+    border-radius: 9px;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.password-input-wrapper:focus-within {
+    border-color: #C45AAB;
+}
+
+.password-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #30263A;
+    font-size: 14px;
+}
+
+.toggle-password {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 17px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.change-password-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.cancel-button,
+.save-password-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 100px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-button {
+    background: #EEEEEE;
+    color: #30263A;
+}
+
+.cancel-button:hover {
+    background: #DDDDDD;
+}
+
+.save-password-button {
+    background: #FFC107;
+    color: #000000;
+}
+
+.save-password-button:hover {
+    background: #FFB300;
+}
+
+@media (max-width: 768px) {
+    .change-password-section {
+        padding: 18px;
+    }
+
+    .change-password-heading h2 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 380px) {
+    .change-password-actions {
+        gap: 8px;
+    }
+
+    .cancel-button,
+    .save-password-button {
+        min-width: 0;
+        flex: 1;
+        padding: 11px 12px;
+    }
+}
+
+/* ==========================================
+   HALAMAN DATA PENGGUNA ADMIN
+========================================== */
+
+.user-management-section {
+    background: rgba(240, 203, 235, 0.25);
+    border: 2px solid #F0CBEB;
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.user-management-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.user-management-heading h2 {
+    margin: 0 0 7px;
+    font-size: 22px;
+}
+
+.user-management-heading p {
+    margin: 0;
+    color: #716777;
+    font-size: 14px;
+}
+
+.add-user-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 9px;
+    background: #FFC107;
+    color: #30263A;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.add-user-button:hover {
+    background: #FFB300;
+}
+
+.add-user-button span {
+    font-size: 20px;
+}
+
+.user-filter {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.user-filter input,
+.user-filter select {
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #D8C7D5;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #30263A;
+    font-size: 14px;
+    outline: none;
+}
+
+.user-filter input {
+    flex: 1;
+}
+
+.user-filter select {
+    width: 180px;
+}
+
+.user-filter input:focus,
+.user-filter select:focus {
+    border-color: #C45AAB;
+}
+
+.user-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    background: #FFFFFF;
+}
+
+.user-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.user-table th,
+.user-table td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.user-table th {
+    background: #F0CBEB;
+    font-weight: bold;
+}
+
+.user-table tbody tr:hover {
+    background: #FFF8FD;
+}
+
+.user-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.role-admin {
+    background: #02cc56;
+    color: #00060e;
+}
+
+.role-guru {
+    background: #DCEBFF;
+    color: #24558C;
+}
+
+.role-orangtua {
+    background: #C45AAB;
+    color: #DCEBFF;
+}
+
+.empty-user {
+    padding: 25px !important;
+    text-align: center !important;
+    color: #716777;
+}
+
+.search-result {
+    margin: 14px 0 0;
+    color: #716777;
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .user-management-section {
+        padding: 16px;
+    }
+
+    .user-management-heading {
+        align-items: flex-start;
+    }
+
+    .user-management-heading h2 {
+        font-size: 19px;
+    }
+
+    .user-management-heading p {
+        font-size: 13px;
+    }
+
+    .add-user-button {
+        width: 100%;
+    }
+
+    .user-filter {
+        flex-direction: column;
+    }
+
+    .user-filter input,
+    .user-filter select {
+        width: 100%;
+    }
+
+    .user-table {
+        font-size: 13px;
+    }
+
+    .user-table th,
+    .user-table td {
+        padding: 11px 10px;
+    }
+}
+
+/* ==========================================
+   FORM TAMBAH DAN EDIT PENGGUNA
+========================================== */
+
+.user-form {
+    max-width: 700px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #30263A;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #D8C7D5;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #30263A;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #C45AAB;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.save-user-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-button {
+    background: #EEEEEE;
+    color: #30263A;
+}
+
+.save-user-button {
+    background: #FFC107;
+    color: #30263A;
+}
+
+.save-user-button:hover {
+    background: #FFB300;
+}
+
+@media (max-width: 600px) {
+    .user-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .save-user-button {
+        width: 100%;
+    }
+}
+
+.edit-user-button {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: #DCEBFF;
+    color: #24558C;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.edit-user-button:hover {
+    background: #C7DFFF;
+}
+
+/* ==========================================
+   RESET PASSWORD PENGGUNA
+========================================== */
+
+.user-action-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.reset-password-details {
+    position: relative;
+}
+
+.reset-password-button {
+    display: inline-block;
+    padding: 8px 12px;
+    background: #F0CBEB;
+    color: #6B3B64;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.reset-password-button::-webkit-details-marker {
+    display: none;
+}
+
+.reset-password-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 240px;
+    padding: 12px;
+    margin-top: 8px;
+    background: #FFFFFF;
+    border: 1px solid #E8C9E3;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.reset-password-form label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.reset-password-form .password-input-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 1px solid #D8C7D5;
+    border-radius: 9px;
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.reset-password-form .password-input-wrapper:focus-within {
+    border-color: #C45AAB;
+}
+
+.reset-password-form .password-input-wrapper input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #30263A;
+    font-size: 14px;
+}
+
+.reset-password-form .toggle-password {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #555555;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.reset-password-form .toggle-password:hover {
+    background: transparent;
+}
+
+.reset-password-form > button[type="submit"] {
+    padding: 9px;
+    border: none;
+    border-radius: 6px;
+    background: #F0CBEB;
+    color: #63365D;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reset-password-form > button[type="submit"]:hover {
+    background: #E8B8DF;
+}
+
+/* ==========================================
+   HEADER DAN MENU HAMBURGER ADMIN
+========================================== */
+
+.header.admin-header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: visible;
+    z-index: 200;
+}
+
+.admin-header .brand {
+    min-width: 0;
+}
+
+.hamburger-button {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #30263A;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hamburger-button:hover {
+    background: #FFF5FC;
+}
+
+.admin-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 260px;
+    display: none;
+    flex-direction: column;
+    padding: 6px;
+    background: #FFFFFF;
+    border: 1px solid #EAD8E8;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    z-index: 9999;
+    max-height: calc(100dvh - 150px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.admin-menu.show {
+    display: flex;
+}
+
+.admin-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    color: #30263A;
+    font-size: 13px;
+    line-height: 1.2;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.admin-menu a i {
+    font-size: 17px;
+}
+
+.admin-menu a:hover {
+    background: #FFF1FC;
+}
+
+.admin-menu a.active {
+    background: #F0CBEB;
+    color: #63365D;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .header.admin-header {
+        width: calc(100% - 28px);
+        padding: 8px 12px;
+        overflow: visible;
+    }
+
+    .admin-menu {
+        position: fixed;
+        top: 76px;
+        right: 14px;
+        left: auto;
+        bottom: auto;
+        width: min(260px, calc(100vw - 28px));
+        max-height: calc(100dvh - 92px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 8px 8px 16px;
+        z-index: 9999;
+    }
+}
+
+/* ==========================================
+   TOMBOL HAPUS PENGGUNA
+========================================== */
+
+.delete-user-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #FFE5E5;
+    color: #B42323;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.delete-user-button:hover {
+    background: #FFD0D0;
+}
+
+.user-action-buttons form {
+    margin: 0;
+}
+
+/* NOTIFIKASI PENGELOLAAN DATA */
+.alert {
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #E5F8E9;
+    color: #26733B;
+}
+
+.alert-danger {
+    background: #FFE5E5;
+    color: #B42323;
+}
+
+/* FORM PENGELOLAAN DATA ADMIN */
+
+.form-management-section {
+    width: 100%;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 24px;
+    background: #FCF3FB;
+    border: 2px solid #F0CBEB;
+    border-radius: 16px;
+}
+
+.form-management-heading {
+    margin-bottom: 24px;
+}
+
+.form-management-heading h2 {
+    margin: 0 0 8px;
+    color: #30263A;
+}
+
+.form-management-heading p {
+    margin: 0;
+    color: #756477;
+    font-size: 14px;
+}
+
+.management-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #30263A;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #DDC9DA;
+    border-radius: 8px;
+    background: #FFFFFF;
+    color: #30263A;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #C77DBD;
+    box-shadow: 0 0 0 3px rgba(199, 125, 189, 0.15);
+}
+
+.form-management-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.cancel-form-button,
+.save-form-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancel-form-button {
+    background: #EEEEEE;
+    color: #444444;
+}
+
+.save-form-button {
+    background: #FAC803;
+    color: #30263A;
+}
+
+.save-form-button:hover {
+    background: #E9B900;
+}
+
+@media (max-width: 600px) {
+    .form-management-section {
+        padding: 18px;
+    }
+
+    .form-management-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-form-button,
+    .save-form-button {
+        width: 100%;
+    }
+}
+
+/* Keterangan tambahan pada form */
+.form-group small {
+    color: #756477;
+    font-size: 12px;
+}
+
+/* Tombol Detail - Tema Hijau */
+.detail-user-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: #B6FFAE;
+    color: #206B35;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.detail-user-button:hover {
+    background: #91E887;
+}
+
+/* =================================
+   FILTER HALAMAN TUGAS
+================================= */
+
+.tugas-filter-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tugas-filter-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.tugas-filter-item label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.tugas-filter-item select,
+.tugas-filter-item input {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+.tugas-filter-item select:focus,
+.tugas-filter-item input:focus {
+    border-color: #d99acb;
+    box-shadow: 0 0 0 2px rgba(217, 154, 203, 0.15);
+}
+
+.tugas-search-item {
+    grid-column: 1 / -1;
+}
+
+/* =================================
+   STATUS DEADLINE
+================================= */
+
+.tugas-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tugas-status-belum {
+    background: #B6FFAE;
+    color: #206B35;
+}
+
+.tugas-status-lewat {
+    background: #FFE0E0;
+    color: #C62828;
+}
+
+/* =================================
+   RESPONSIVE FILTER TUGAS
+================================= */
+
+@media (max-width: 600px) {
+    .tugas-filter-container {
+        grid-template-columns: 1fr;
+    }
+
+    .tugas-search-item {
+        grid-column: auto;
+    }
+}
+
+/* =====================================
+   PERLEBAR HALAMAN DATA TUGAS
+===================================== */
+
+.dashboard-container.tugas-page-container {
+    width: calc(100% - 48px);
+    max-width: 1500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tugas-management-section {
+    width: 100%;
+    max-width: none;
+}
+
+/* Tabel dapat digulir jika diperlukan */
+.tugas-management-section .user-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.tugas-management-section .user-table {
+    width: 100%;
+    min-width: 1100px;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 600px) {
+    .dashboard-container.tugas-page-container {
+        width: calc(100% - 24px);
+    }
+}
+
+/* Header halaman Data Tugas mengikuti lebar card */
+.header.admin-header.tugas-page-header {
+    width: calc(100% - 48px);
+    max-width: 1500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 600px) {
+    .header.admin-header.tugas-page-header {
+        width: calc(100% - 24px);
+    }
+}
+
+.tugas-management-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+}
+
+.tugas-management-section .section-header .add-user-button {
+    margin-left: auto;
+}
+
+/* =====================================
+   HALAMAN DATA NILAI
+===================================== */
+
+.nilai-form-card,
+.nilai-detail-card {
+    width: 100%;
+}
+
+.nilai-form-card h2,
+.nilai-detail-card h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.nilai-form-actions .add-user-button {
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nilai-form-actions .nilai-cancel-button,
+.nilai-detail-actions .nilai-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nilai-detail-row span {
+    overflow-wrap: anywhere;
+}
+
+/* ================================
+   FORM DATA ABSENSI
+================================ */
+
+.management-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.management-form .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.management-form .form-group input,
+.management-form .form-group select,
+.management-form .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.management-form .form-group input:focus,
+.management-form .form-group select:focus,
+.management-form .form-group textarea:focus {
+    outline: none;
+    border-color: #d99acb;
+    box-shadow: 0 0 0 2px rgba(217, 154, 203, .15);
+}
+
+.management-form .form-actions,
+.management-section .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.management-form .btn-primary,
+.management-section .btn-primary,
+.management-section .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.management-form .btn-primary,
+.management-section .btn-primary {
+    background: #d99acb;
+    color: #fff;
+}
+
+.management-section .btn-secondary {
+    background: #eee;
+    color: #444;
+}
+
+.detail-content p {
+    padding: 11px 0;
+    margin: 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .management-form .form-actions,
+    .management-section .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .management-form .form-actions a,
+    .management-form .form-actions button {
+        flex: 1 1 100%;
+    }
+}
