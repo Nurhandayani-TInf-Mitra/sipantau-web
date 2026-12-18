@@ -790,7 +790,7 @@ class Admin extends RoleController
             ->with('success', 'Data siswa berhasil ditambahkan.');
     }
 
-    public function detailSiswa($nis)
+public function detailSiswa($nis)
 {
     if ($redirect = $this->periksaRole('Admin')) {
         return $redirect;
@@ -799,19 +799,53 @@ class Admin extends RoleController
     $apiService = new ApiService();
     $token = session()->get('token');
 
+    // Ambil detail siswa.
     $hasilSiswa = $apiService->get(
         'siswa/' . rawurlencode($nis),
         $token
     );
 
-    if (!$hasilSiswa['success']) {
+    if (($hasilSiswa['status'] ?? 0) === 401) {
+        session()->destroy();
+
+        return redirect()->to('/login')
+            ->with('error', 'Sesi login telah berakhir. Silakan login kembali.');
+    }
+
+    if (empty($hasilSiswa['success'])) {
         return redirect()->to('/admin/siswa')
-            ->with('error', $hasilSiswa['message']);
+            ->with('error', $hasilSiswa['message'] ?? 'Gagal mengambil data siswa.');
+    }
+
+    $siswa = $hasilSiswa['data'];
+
+    // Ambil hasil analisis AI.
+    $hasilAi = $apiService->get(
+        'ai/analisis/' . rawurlencode($nis),
+        $token
+    );
+
+    if (($hasilAi['status'] ?? 0) === 401) {
+        session()->destroy();
+
+        return redirect()->to('/login')
+            ->with('error', 'Sesi login telah berakhir. Silakan login kembali.');
+    }
+
+    $dataAi = null;
+    $aiError = null;
+
+    if (!empty($hasilAi['success']) && is_array($hasilAi['data'] ?? null)) {
+        $dataAi = $hasilAi['data'];
+    } else {
+        $aiError = 'Hasil analisis AI belum dapat ditampilkan.';
     }
 
     return view('admin/siswa/detail', [
         'title' => 'Detail Siswa - SiPantau',
-        'siswa' => $hasilSiswa['data'],
+        'siswa' => $siswa,
+        'hasilAi' => $dataAi,
+        'aiError' => $aiError,
     ]);
 }
 

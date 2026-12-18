@@ -73,55 +73,95 @@ class OrangTua extends BaseController
         return null;
     }
 
-    public function dashboard() {
-        $akses = $this->periksaAkses();
-        if ($akses !== null) {
-            return $akses;
+public function dashboard()
+{
+    $akses = $this->periksaAkses();
+
+    if ($akses !== null) {
+        return $akses;
+    }
+
+    $hasil = $this->ambilDataOrangTua();
+
+    if ($hasil['expired']) {
+        return redirect()->to('/login')->with(
+            'error',
+            'Sesi login telah berakhir. Silakan login kembali.'
+        );
+    }
+
+    $daftarSiswa = $hasil['data']['daftarSiswa'] ?? [];
+    $jumlahSiswa = count($daftarSiswa);
+
+    // Mengambil NIS dari URL jika orang tua memilih anak.
+    $nisDiminta = $this->request->getGet('nis');
+
+    $siswaTerpilih = null;
+
+    // Jika hanya memiliki satu anak, pilih otomatis.
+    if ($jumlahSiswa === 1) {
+        $siswaTerpilih = $daftarSiswa[0];
+    }
+
+    // Jika memiliki lebih dari satu anak, validasi pilihan.
+    elseif ($jumlahSiswa > 1 && !empty($nisDiminta)) {
+        foreach ($daftarSiswa as $siswa) {
+            if (($siswa['nis'] ?? '') === $nisDiminta) {
+                $siswaTerpilih = $siswa;
+                break;
+            }
         }
+    }
 
-        $hasil = $this->ambilDataOrangTua();
+    // Data hasil analisis AI.
+    $hasilAi = null;
+    $aiError = null;
 
-        if ($hasil['expired']) {
+    // AI hanya dijalankan setelah anak dipilih.
+    if ($siswaTerpilih !== null) {
+        $apiService = new ApiService();
+
+        $hasilAnalisis = $apiService->get(
+            'ai/analisis/' . rawurlencode(
+                (string) $siswaTerpilih['nis']
+            ),
+            session()->get('token')
+        );
+
+        // Periksa token kedaluwarsa.
+        if ($hasilAnalisis['status'] === 401) {
+            session()->destroy();
+
             return redirect()->to('/login')->with(
                 'error',
                 'Sesi login telah berakhir. Silakan login kembali.'
             );
         }
 
-        $daftarSiswa = $hasil['data']['daftarSiswa'] ?? [];
-        $jumlahSiswa = count($daftarSiswa);
-
-        // Mengambil NIS dari URL jika orang tua memilih anak.
-        $nisDiminta = $this->request->getGet('nis');
-
-        $siswaTerpilih = null;
-
-        // Jika hanya memiliki satu anak, pilih secara otomatis.
-        if ($jumlahSiswa === 1) {
-            $siswaTerpilih = $daftarSiswa[0];
+        if (!$hasilAnalisis['success']) {
+            $aiError = 'Analisis AI belum dapat ditampilkan: '
+                . $hasilAnalisis['message'];
+        } elseif (is_array($hasilAnalisis['data'])) {
+            $hasilAi = $hasilAnalisis['data'];
+        } else {
+            $aiError = 'Format hasil analisis AI tidak valid.';
         }
-
-        // Jika memiliki lebih dari satu anak, validasi pilihan berdasarkan NIS.
-        elseif ($jumlahSiswa > 1 && !empty($nisDiminta)) {
-            foreach ($daftarSiswa as $siswa) {
-                if (($siswa['nis'] ?? '') === $nisDiminta) {
-                    $siswaTerpilih = $siswa;
-                    break;
-                }
-            }
-        }
-
-        return view('orang_tua/dashboard', array_merge(
-            [
-                'title' => 'Beranda - SiPantau',
-                'username' => session()->get('username'),
-                'halamanAktif' => 'beranda',
-                'jumlahSiswa' => $jumlahSiswa,
-                'siswaTerpilih' => $siswaTerpilih
-            ],
-            $hasil['data']
-        ));
     }
+
+    return view('orang_tua/dashboard', array_merge(
+        [
+            'title' => 'Beranda - SiPantau',
+            'username' => session()->get('username'),
+            'halamanAktif' => 'beranda',
+            'jumlahSiswa' => $jumlahSiswa,
+            'siswaTerpilih' => $siswaTerpilih,
+            'hasilAi' => $hasilAi,
+            'aiError' => $aiError
+        ],
+        $hasil['data']
+    ));
+}
+
     public function tugas() {
         $akses = $this->periksaAkses();
         if ($akses !== null) {
@@ -382,12 +422,33 @@ class OrangTua extends BaseController
         $daftarNilai = [];
         $apiError = null;
 
-        if (!$hasilNilai['success']) {
-            $apiError = 'Gagal mengambil data nilai: '
-                . $hasilNilai['message'];
-        } elseif (is_array($hasilNilai['data'])) {
-            $daftarNilai = $hasilNilai['data'];
+if (!$hasilNilai['success']) {
+    $apiError = 'Gagal mengambil data nilai: '
+        . $hasilNilai['message'];
+} elseif (is_array($hasilNilai['data'])) {
+    $daftarNilai = $hasilNilai['data'];
+
+    // Urutkan deadline dari terbaru ke terlama.
+    usort($daftarNilai, function ($a, $b) {
+        $deadlineA = strtotime($a['deadline'] ?? '');
+        $deadlineB = strtotime($b['deadline'] ?? '');
+
+        // Deadline tidak valid ditempatkan paling bawah.
+        if ($deadlineA === false && $deadlineB === false) {
+            return 0;
         }
+
+        if ($deadlineA === false) {
+            return 1;
+        }
+
+        if ($deadlineB === false) {
+            return -1;
+        }
+
+        return $deadlineB <=> $deadlineA;
+    });
+}
 
         return view('orang_tua/nilai_detail', [
             'title' => 'Detail Nilai - SiPantau',

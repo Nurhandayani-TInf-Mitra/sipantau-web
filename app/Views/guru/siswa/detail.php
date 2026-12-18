@@ -101,6 +101,86 @@
                 gap: 12px;
             }
         }
+
+
+.ai-result {
+    background: #cfe2ff;
+    border: 1px solid #245b9e;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.ai-result h3 {
+    color: #245b9e;
+    margin: 0 0 16px;
+}
+
+.ai-category {
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: #fff;
+    border: 1px solid;
+}
+
+.ai-category label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.ai-category strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 4px;
+}
+
+.ai-result .detail-grid {
+    margin-bottom: 15px;
+}
+
+.ai-description {
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+.ai-error {
+    color: #a94442;
+    background: #fff0f0;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.ai-category p {
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+/* Pendampingan Rutin */
+.ai-rutin {
+    background: #eaf8ed;
+    border-color: #a8dcb2;
+    color: #26733a;
+}
+
+/* Pendampingan Lebih */
+.ai-lebih {
+    background: #fff8df;
+    border-color: #f0d47a;
+    color: #987000;
+}
+
+/* Pendampingan Intensif */
+.ai-intensif {
+    background: #fff0f0;
+    border-color: #f0b0b0;
+    color: #c03939;
+}
+
     </style>
 </head>
 
@@ -236,6 +316,128 @@
         </div>
 
     </section>
+
+<section class="detail-card ai-result">
+
+    <h3>
+        <i class="bi bi-robot"></i>
+        Hasil Analisis AI
+    </h3>
+
+    <?php if (!empty($aiError)): ?>
+
+        <p class="ai-error">
+            <?= esc($aiError) ?>
+        </p>
+
+    <?php elseif (is_array($hasilAi) && !empty($hasilAi)): ?>
+
+        <?php
+        $kategori = $hasilAi['kategoriPengawasan'] ?? '-';
+
+        $labelPendampingan = match ($kategori) {
+            'Cukup' => 'Pendampingan Rutin',
+            'Sedang' => 'Pendampingan Lebih',
+            'Lebih Ketat' => 'Pendampingan Intensif',
+            default => 'Belum tersedia'
+        };
+
+        $warnaPendampingan = match ($kategori) {
+            'Cukup' => 'ai-rutin',
+            'Sedang' => 'ai-lebih',
+            'Lebih Ketat' => 'ai-intensif',
+            default => ''
+        };
+
+        $formatNilai = static function ($nilai) {
+            return $nilai !== null && is_numeric($nilai)
+                ? number_format((float) $nilai, 2, ',', '.')
+                : '-';
+        };
+
+        $formatTanggal = static function ($tanggal) {
+            $timestamp = strtotime((string) $tanggal);
+
+            return $timestamp !== false
+                ? date('d/m/Y', $timestamp)
+                : '-';
+        };
+        ?>
+
+        <div class="ai-category <?= esc($warnaPendampingan) ?>">
+            <label>Rekomendasi Pendampingan</label>
+
+            <strong><?= esc($labelPendampingan) ?></strong>
+
+            <p>Hasil analisis: <?= esc($kategori) ?></p>
+        </div>
+
+        <div class="detail-grid">
+
+            <div class="detail-item">
+                <label>Nilai Akademik</label>
+                <strong>
+                    <?= esc($formatNilai($hasilAi['nilaiAkademik'] ?? null)) ?>
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Nilai Kehadiran</label>
+                <strong>
+                    <?= esc($formatNilai($hasilAi['nilaiKehadiran'] ?? null)) ?>
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Nilai Perilaku</label>
+                <strong>
+                    <?= ($hasilAi['menggunakanPerilaku'] ?? false) === true
+                        ? esc($formatNilai($hasilAi['nilaiPerilaku'] ?? null))
+                        : 'Tidak tersedia' ?>
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Nilai Akhir (Defuzzifikasi)</label>
+                <strong>
+                    <?= esc($formatNilai($hasilAi['nilaiAkhir'] ?? null)) ?>
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <label>Periode Analisis</label>
+                <strong>
+                    <?= esc($formatTanggal($hasilAi['tanggalMulai'] ?? '')) ?>
+                    s.d.
+                    <?= esc($formatTanggal($hasilAi['tanggalAkhir'] ?? '')) ?>
+                </strong>
+            </div>
+
+        </div>
+
+        <?php if (!empty($hasilAi['keteranganAkademik'])): ?>
+            <div class="ai-description">
+                <strong>Keterangan Akademik:</strong><br>
+                <?= esc($hasilAi['keteranganAkademik']) ?>
+            </div>
+        <?php endif; ?>
+
+        <?php if (!empty($hasilAi['keteranganPerilaku'])): ?>
+            <div class="ai-description">
+                <strong>Keterangan Perilaku:</strong><br>
+                <?= esc($hasilAi['keteranganPerilaku']) ?>
+            </div>
+        <?php endif; ?>
+
+    <?php else: ?>
+
+        <p class="ai-error">
+            Hasil analisis AI belum tersedia.
+        </p>
+
+    <?php endif; ?>
+
+</section>
 
     <a href="<?= site_url('guru/siswa') ?>" class="btn-kembali">
         <i class="bi bi-arrow-left"></i> Kembali ke Data Siswa

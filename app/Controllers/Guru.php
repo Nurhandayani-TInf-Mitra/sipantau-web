@@ -726,9 +726,35 @@ public function detailSiswa($nis)
             ->with('error', 'Anda tidak memiliki akses untuk melihat detail siswa tersebut.');
     }
 
+// Ambil hasil analisis AI siswa.
+$hasilAi = $apiService->get(
+    'ai/analisis/' . rawurlencode($nis),
+    $token
+);
+
+// Periksa masa berlaku token.
+if (($hasilAi['status'] ?? 0) === 401) {
+    session()->destroy();
+
+    return redirect()->to('/login')
+        ->with('error', 'Sesi login telah berakhir. Silakan login kembali.');
+}
+
+// Siapkan hasil analisis.
+$dataAi = null;
+$aiError = null;
+
+if (!empty($hasilAi['success']) && is_array($hasilAi['data'] ?? null)) {
+    $dataAi = $hasilAi['data'];
+} else {
+    $aiError = 'Hasil analisis AI belum dapat ditampilkan.';
+}
+
     return view('guru/siswa/detail', [
         'title' => 'Detail Siswa - SiPantau',
-        'siswa' => $siswa
+        'siswa' => $siswa,
+        'hasilAi' => $dataAi,
+        'aiError' => $aiError
     ]);
 }
 
